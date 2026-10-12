@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "ChefsMenuManager",
+    "slug": "chefs-menu-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.chefsmenumanager.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
