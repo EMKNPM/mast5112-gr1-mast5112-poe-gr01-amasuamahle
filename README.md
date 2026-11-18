@@ -1,3 +1,4 @@
+HEAD
 # Chef's Menu Manager (Part 2 – first working version)
 
 A React Native + TypeScript (Expo) app that lets the chef add and view menu items.
@@ -48,3 +49,6 @@ src/
 - Items are stored in memory, so they reset when the app is closed. That is fine for this part; persistence can be added later.
 - Editing, deleting, searching, filtering and statistics are intentionally left out (Final PoE).
 - The wireframe's item view shows an "Ingredients" section. The brief for this part only asks for name, description, course and price, so ingredients are not captured.
+
+# mast5112-gr1-mast5112-poe-gr01-amasuamahle
+3ef7fb20aef3d2c0bc154aed77322ff6db01c159
