@@ -11,6 +11,8 @@ import HomeScreen from './src/screens/HomeScreen';
 import CourseScreen from './src/screens/CourseScreen';
 import AddItemScreen from './src/screens/AddItemScreen';
 import ItemViewScreen from './src/screens/ItemViewScreen';
+import StatisticsScreen from './src/screens/StatisticsScreen';
+
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -40,6 +42,7 @@ export default function App() {
             />
             <Stack.Screen name="AddItem" component={AddItemScreen} options={{ title: 'Add New Item' }} />
             <Stack.Screen name="ItemView" component={ItemViewScreen} options={{ title: 'Item' }} />
+            <Stack.Screen name="Statistics" component={StatisticsScreen} options={{ title: 'Statistics' }} />
           </Stack.Navigator>
         </NavigationContainer>
       </MenuProvider>

@@ -5,6 +5,8 @@ import { makeId } from '../utils';
 interface MenuContextValue {
   items: MenuItem[];
   addItem: (input: NewMenuItem) => MenuItem;
+  updateItem: (id: string, input: NewMenuItem) => void;
+  deleteItem: (id: string) => void;
   getItemById: (id: string) => MenuItem | undefined;
 }
 
@@ -20,12 +22,31 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
     return item;
   }, []);
 
+  const updateItem = useCallback(
+    (id: string, input: NewMenuItem) => {
+      setItems((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, ...input } : item)),
+      );
+    },
+    [],
+  );
+
+  const deleteItem = useCallback(
+    (id: string) => {
+      setItems((prev) => prev.filter((item) => item.id !== id));
+    },
+    [],
+  );
+
   const getItemById = useCallback(
     (id: string) => items.find((i) => i.id === id),
     [items],
   );
 
-  const value = useMemo(() => ({ items, addItem, getItemById }), [items, addItem, getItemById]);
+  const value = useMemo(
+    () => ({ items, addItem, updateItem, deleteItem, getItemById }),
+    [items, addItem, updateItem, deleteItem, getItemById],
+  );
 
   return <MenuContext.Provider value={value}>{children}</MenuContext.Provider>;
 }

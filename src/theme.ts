@@ -1,14 +1,14 @@
 import { Platform, ViewStyle } from 'react-native';
 
 export const colors = {
-  primary: '#7e7e7e',
-  primaryDark: '#262626',
-  primaryTint: '#c9c9c9',
-  background: '#FAF8FD',
+  primary: '#172a67',
+  primaryDark: '#d9d9d9',
+  primaryTint: '#3b5069',
+  background: '#0F1B3D',
   surface: '#FFFFFF',
   border: '#ffffff',
-  text: '#1F1A2B',
-  textMuted: '#3a3a3a',
+  text: '#858585',
+  textMuted: '#a2a2a2',
   danger: '#B3261E',
   dangerTint: '#FDECEA',
   success: '#2E7D32',

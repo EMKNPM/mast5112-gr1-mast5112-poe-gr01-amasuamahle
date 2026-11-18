@@ -1,23 +1,44 @@
 import React, { useLayoutEffect } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { COURSE_EMOJI, RootStackParamList } from '../types';
 import { useMenu } from '../context/MenuContext';
 import EmptyState from '../components/EmptyState';
+import AppButton from '../components/AppButton';
 import { cardShadow, colors, fontSize, radius, spacing } from '../theme';
 import { formatPrice } from '../utils';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ItemView'>;
 
 export default function ItemViewScreen({ navigation, route }: Props) {
-  const { getItemById } = useMenu();
+  const { getItemById, deleteItem } = useMenu();
   const item = getItemById(route.params.itemId);
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: item?.name ?? 'Item' });
   }, [navigation, item?.name]);
+
+  const handleDelete = () => {
+    if (!item) return;
+
+    Alert.alert(
+      'Delete menu item?',
+      `Are you sure you want to delete "${item.name}"?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            deleteItem(item.id);
+            navigation.goBack();
+          },
+        },
+      ],
+    );
+  };
 
   if (!item) {
     return (
@@ -51,6 +72,20 @@ export default function ItemViewScreen({ navigation, route }: Props) {
         <View style={styles.descriptionCard}>
           <Text style={styles.sectionLabel}>Description</Text>
           <Text style={styles.description}>{item.description}</Text>
+        </View>
+
+        <View style={styles.actions}>
+          <AppButton
+            title="Edit Item"
+            onPress={() => navigation.navigate('AddItem', { itemId: item.id })}
+            style={styles.actionButton}
+          />
+          <AppButton
+            title="Delete Item"
+            variant="secondary"
+            onPress={handleDelete}
+            style={styles.actionButton}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -98,4 +133,13 @@ const styles = StyleSheet.create({
   },
   sectionLabel: { fontSize: fontSize.small, fontWeight: '700', color: colors.textMuted, marginBottom: spacing.sm },
   description: { fontSize: fontSize.body, color: colors.text, lineHeight: 24 },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: spacing.md,
+  },
+  actionButton: {
+    flex: 1,
+    marginHorizontal: spacing.xs,
+  },
 });

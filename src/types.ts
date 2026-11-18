@@ -22,8 +22,8 @@ export type NewMenuItem = Omit<MenuItem, 'id'>;
 
 export type RootStackParamList = {
   Home: undefined;
-  /** 'All' shows every item regardless of course */
   Course: { course: Course | 'All' };
-  AddItem: { course?: Course } | undefined;
+  AddItem: { course?: Course; itemId?: string } | undefined;
   ItemView: { itemId: string };
+  Statistics: undefined; 
 };

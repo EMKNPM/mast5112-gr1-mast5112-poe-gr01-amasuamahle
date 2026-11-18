@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import {Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -18,14 +18,32 @@ type Errors = Partial<Record<FieldName, string>>;
 const MAX_PRICE = 10000;
 
 export default function AddItemScreen({ navigation, route }: Props) {
-  const { addItem } = useMenu();
+  const { addItem, updateItem, getItemById } = useMenu();
 
-  const [imageUri, setImageUri] = useState<string | undefined>();
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [course, setCourse] = useState<Course | null>(route.params?.course ?? null);
-  const [price, setPrice] = useState('');
+  const editingItem = route.params?.itemId
+    ? getItemById(route.params.itemId)
+    : undefined;
+
+  const [imageUri, setImageUri] = useState<string | undefined>(editingItem?.imageUri);
+  const [name, setName] = useState(editingItem?.name ?? '');
+  const [description, setDescription] = useState(editingItem?.description ?? '');
+  const [course, setCourse] = useState<Course | null>(editingItem?.course ?? route.params?.course ?? null);
+  const [price, setPrice] = useState(editingItem ? editingItem.price.toFixed(2) : '');
   const [errors, setErrors] = useState<Errors>({});
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: editingItem ? 'Edit Menu Item' : 'Add Menu Item' });
+  }, [navigation, editingItem]);
+
+  useLayoutEffect(() => {
+    if (editingItem) {
+      setImageUri(editingItem.imageUri);
+      setName(editingItem.name);
+      setDescription(editingItem.description);
+      setCourse(editingItem.course);
+      setPrice(editingItem.price.toString());
+    }
+  }, [editingItem]);
 
   const clearError = (field: FieldName) =>
     setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
@@ -87,6 +105,20 @@ export default function AddItemScreen({ navigation, route }: Props) {
     const { errors: found, priceValue } = validate();
     setErrors(found);
     if (Object.keys(found).length > 0 || priceValue === null || course === null) return;
+
+    if (editingItem && route.params?.itemId) {
+      updateItem(route.params.itemId, {
+        name: name.trim(),
+        description: description.trim(),
+        course,
+        price: priceValue,
+        imageUri,
+      });
+      Alert.alert('Menu item updated', 'Your changes have been saved.', [
+        { text: 'Done', style: 'cancel', onPress: () => navigation.goBack() },
+      ]);
+      return;
+    }
 
     const saved = addItem({
       name: name.trim(),
@@ -197,7 +229,7 @@ export default function AddItemScreen({ navigation, route }: Props) {
             maxLength={9}
           />
 
-          <AppButton title="Save Menu Item" onPress={handleSave} style={styles.save} />
+          <AppButton title={editingItem ? 'Save Changes' : 'Save Menu Item'} onPress={handleSave} style={styles.save} />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

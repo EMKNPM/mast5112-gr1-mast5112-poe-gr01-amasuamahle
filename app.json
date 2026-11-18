@@ -9,7 +9,8 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chefsmenumanager.app"
     },
     "android": {
       "package": "com.chefsmenumanager.app"
